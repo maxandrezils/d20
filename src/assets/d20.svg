@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Twenty-sided die">
+  <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="#6d28d9" stroke="#2e1065" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="100,48 152,138 48,138" fill="#8b5cf6" stroke="#2e1065" stroke-width="3" stroke-linejoin="round"/>
+  <g stroke="#2e1065" stroke-width="3" stroke-linejoin="round" fill="none">
+    <path d="M100 10V48M178 55L100 48L152 138L178 145M100 190L152 138M100 190L48 138L22 145M48 138L22 55L100 48"/>
+  </g>
+  <text x="100" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#fff">20</text>
+</svg>

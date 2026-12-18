@@ -1,6 +1,8 @@
 # d20
 
-This template should help get you started developing with Vue 3 in Vite.
+A small dice roller built with Vue 3, Vite and TypeScript, styled with [Pico CSS](https://picocss.com/).
+
+Enter dice notation such as `d20`, `2d6` or `4d8` and press **Roll**. `N` is the number of dice (1–100) and `S` the number of sides (4, 6, 8, 10, 12, 20 or 100). The last 10 rolls are kept in a history list that can be cleared.
 
 ## Recommended IDE Setup
 
@@ -9,11 +11,11 @@ This template should help get you started developing with Vue 3 in Vite.
 ## Recommended Browser Setup
 
 - Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
+    - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
+    - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
 - Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+    - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
+    - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
 
 ## Type Support for `.vue` Imports in TS
 
@@ -25,7 +27,13 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 
 ## Project Setup
 
+Requires Node `^20.19.0 || >=22.12.0` and pnpm. Tool versions are pinned in `mise.toml`.
+
 ```sh
+# Installs Node/pnpm via mise, dependencies and Playwright browsers
+./scripts/install.sh   # or: mise run install
+
+# Or manually
 pnpm install
 ```
 
@@ -44,7 +52,8 @@ pnpm build
 ### Run Unit Tests with [Vitest](https://vitest.dev/)
 
 ```sh
-pnpm test:unit
+pnpm test:unit          # watch mode
+pnpm test:unit --run    # single run
 ```
 
 ### Run End-to-End Tests with [Playwright](https://playwright.dev)
@@ -61,7 +70,7 @@ pnpm test:e2e
 # Runs the tests only on Chromium
 pnpm test:e2e --project=chromium
 # Runs the tests of a specific file
-pnpm test:e2e tests/example.spec.ts
+pnpm test:e2e e2e/vue.spec.ts
 # Runs the tests in debug mode
 pnpm test:e2e --debug
 ```
