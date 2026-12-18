@@ -39,11 +39,11 @@ describe("main", () => {
         expect(result.textContent).toBe("");
     });
 
-    it("rejects values that are not D&D dice", () => {
-        for (const value of ["0", "7", "2.5", "abc"]) {
+    it("rejects invalid notation", () => {
+        for (const value of ["0", "7", "2.5", "abc", "0d6", "101d6", "2d7", "2x6"]) {
             input.value = value;
             button.click();
-            expect(result.textContent).toBe("Enter a valid die: 4, 6, 8, 10, 12, 20, 100");
+            expect(result.textContent).toContain("Enter dice like 2d12");
             expect(input.getAttribute("aria-invalid")).toBe("true");
         }
     });
@@ -55,5 +55,20 @@ describe("main", () => {
             expect(result.textContent).toMatch(/^Rolled: \d+$/);
             expect(input.hasAttribute("aria-invalid")).toBe(false);
         }
+    });
+
+    it("rolls multiple dice with NdS notation", () => {
+        input.value = "3d4";
+        button.click();
+        const match = /^Rolled: (\d) \+ (\d) \+ (\d) = (\d+)$/.exec(result.textContent!);
+        expect(match).not.toBeNull();
+        const [a = 0, b = 0, c = 0, total] = match!.slice(1).map(Number);
+        expect(a + b + c).toBe(total);
+    });
+
+    it("accepts d20 shorthand", () => {
+        input.value = "D20";
+        button.click();
+        expect(result.textContent).toMatch(/^Rolled: \d+$/);
     });
 });
