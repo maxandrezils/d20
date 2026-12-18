@@ -46,4 +46,27 @@ describe("App", () => {
 		expect(wrapper.find("#result").text()).toMatch(/^Rolled: \d+$/);
 		wrapper.unmount();
 	});
+
+	it("records successful rolls newest first and skips invalid ones", async () => {
+		const wrapper = await submit("d20");
+		await wrapper.find("input").setValue("2d7");
+		await wrapper.find("form").trigger("submit");
+		await wrapper.find("input").setValue("2d6");
+		await wrapper.find("form").trigger("submit");
+		const items = wrapper.findAll(".history li");
+		expect(items).toHaveLength(2);
+		expect(items[0]?.text()).toContain("2d6");
+		expect(items[1]?.text()).toContain("d20");
+	});
+
+	it("caps the history at 10 entries and can clear it", async () => {
+		const wrapper = mount(App);
+		for (let i = 0; i < 12; i++) {
+			await wrapper.find("input").setValue("d6");
+			await wrapper.find("form").trigger("submit");
+		}
+		expect(wrapper.findAll(".history li")).toHaveLength(10);
+		await wrapper.find(".history + button").trigger("click");
+		expect(wrapper.find(".history").exists()).toBe(false);
+	});
 });
