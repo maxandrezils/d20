@@ -1,19 +1,40 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from "vue";
+import { rollDice } from "@/lib/roll";
+
+const notation = ref("");
+const message = ref("");
+const invalid = ref(false);
+
+function roll() {
+  if (notation.value.trim() === "") return;
+  const result = rollDice(notation.value);
+  invalid.value = !result.ok;
+  message.value = result.ok ? result.message : result.error;
+}
+</script>
 
 <template>
   <main class="container">
     <h1>D20 Roller</h1>
-    <fieldset>
-      <p>
-        Enter the number of sides for your die:
-      </p>
-    </fieldset>
-    <fieldset role="group">
-
-      <input type="text" inputmode="numeric" placeholder="e.g. 2d12 or d20" />
-      <button>Roll</button>
-    </fieldset>
-    <p id="result"></p>
+    <form @submit.prevent="roll">
+      <fieldset>
+        <label for="notation">Enter the dice to roll:</label>
+      </fieldset>
+      <fieldset role="group">
+        <input
+          id="notation"
+          v-model="notation"
+          type="text"
+          inputmode="numeric"
+          placeholder="e.g. 2d12 or d20"
+          :aria-invalid="invalid || undefined"
+          aria-describedby="result"
+        />
+        <button type="submit">Roll</button>
+      </fieldset>
+    </form>
+    <p id="result" :role="invalid ? 'alert' : 'status'" aria-live="polite">{{ message }}</p>
   </main>
 </template>
 
