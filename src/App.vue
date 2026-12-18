@@ -1,11 +1,23 @@
 <script setup lang="ts"></script>
 
 <template>
-  <h1>D20 Roller</h1>
-  <div class="div">
-    <input></input>
-    <button>submit</button>
-  </div>
- </template>
+  <main class="container">
+    <h1>D20 Roller</h1>
+    <fieldset role="group">
+      <input type="text" inputmode="numeric" placeholder="Number of sides" />
+      <button>submit</button>
+    </fieldset>
+    <p id="result"></p>
+  </main>
+</template>
 
-<style scoped></style>
+<style scoped>
+main {
+  max-width: 32rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+</style>
