@@ -13,7 +13,9 @@
         "test:unit": "vitest",
         "test:e2e": "playwright test",
         "build-only": "vite build",
-        "type-check": "vue-tsc --build"
+        "type-check": "vue-tsc --build",
+        "lint": "biome check",
+        "prepare": "husky"
     },
     "dependencies": {
         "@picocss/pico": "^2.1.1",
@@ -28,6 +30,7 @@
         "@vitejs/plugin-vue": "^6.1.1",
         "@vue/test-utils": "^2.6.0",
         "@vue/tsconfig": "^0.8.1",
+        "husky": "^9.1.7",
         "jsdom": "^27.4.0",
         "npm-run-all2": "^8.0.4",
         "typescript": "~5.9.3",
