@@ -1,6 +1,9 @@
 import type { Die } from "@/interfaces/die.interface";
 
-export function createDie(sides: number, random: () => number = Math.random): Die {
+export function createDie(
+    sides: number,
+    random: () => number = Math.random,
+): Die {
     if (!Number.isInteger(sides) || sides < 1) {
         throw new RangeError("sides must be a positive integer");
     }
@@ -18,7 +21,9 @@ export function isDndDie(sides: number): boolean {
 
 export const MAX_DICE_COUNT = 100;
 
-export function parseDiceNotation(input: string): { count: number; sides: number } | null {
+export function parseDiceNotation(
+    input: string,
+): { count: number; sides: number } | null {
     const match = /^(?:(\d+)?d)?(\d+)$/i.exec(input.trim().replace(/\s+/g, ""));
     if (!match) return null;
     const count = match[1] === undefined ? 1 : Number(match[1]);

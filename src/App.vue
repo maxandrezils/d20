@@ -12,20 +12,24 @@ const HISTORY_LIMIT = 10;
 let nextId = 0;
 
 function roll() {
-  if (notation.value.trim() === "") return;
-  const result = rollDice(notation.value);
-  invalid.value = !result.ok;
-  message.value = result.ok ? result.message : result.error;
-  if (result.ok) {
-    history.value = [
-      { id: nextId++, notation: notation.value.trim(), message: result.message },
-      ...history.value,
-    ].slice(0, HISTORY_LIMIT);
-  }
+    if (notation.value.trim() === "") return;
+    const result = rollDice(notation.value);
+    invalid.value = !result.ok;
+    message.value = result.ok ? result.message : result.error;
+    if (result.ok) {
+        history.value = [
+            {
+                id: nextId++,
+                notation: notation.value.trim(),
+                message: result.message,
+            },
+            ...history.value,
+        ].slice(0, HISTORY_LIMIT);
+    }
 }
 
 function clearHistory() {
-  history.value = [];
+    history.value = [];
 }
 </script>
 
